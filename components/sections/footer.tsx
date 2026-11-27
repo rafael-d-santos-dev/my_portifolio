@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Github, ArrowUp, Mail } from 'lucide-react';
 import { SITE, NAV_LINKS } from '@/lib/site-data';
+import { BrandLogo } from '@/components/brand/brand-logo';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -12,12 +13,9 @@ export function Footer() {
           <div>
             <Link
               href="#top"
-              className="group flex items-center gap-2.5 text-base font-semibold tracking-tight text-ink"
+              className="group inline-flex min-h-[44px] items-center rounded-md text-base font-semibold tracking-tight text-ink outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-lavender"
             >
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-violet text-sm font-bold text-white shadow-soft">
-                RD
-              </span>
-              <span className="font-display font-semibold">{SITE.name}</span>
+              <BrandLogo variant="full" surface="lavender" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
               Freelance web design &amp; development for small businesses.

@@ -4,7 +4,8 @@ import * as React from 'react';
 import Link from 'next/link';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { SITE, NAV_LINKS } from '@/lib/site-data';
+import { NAV_LINKS } from '@/lib/site-data';
+import { BrandLogo } from '@/components/brand/brand-logo';
 
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
@@ -52,14 +53,9 @@ export function Navbar() {
       >
         <Link
           href="#top"
-          className="group flex min-h-[48px] items-center gap-2.5 rounded-md py-1 text-base font-semibold tracking-tight text-ink outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-lavender"
+          className="group flex min-h-[48px] items-center rounded-md py-1 text-base font-semibold tracking-tight text-ink outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-lavender"
         >
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-violet text-sm font-bold text-white shadow-soft transition-transform duration-300 group-hover:scale-105">
-            RD
-          </span>
-          <span className="font-display text-[1.05rem] font-semibold">
-            {SITE.name}
-          </span>
+          <BrandLogo variant="full" surface="lavender" />
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
