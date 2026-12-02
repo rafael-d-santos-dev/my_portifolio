@@ -6,10 +6,18 @@ import {
   Clock,
   UserCheck,
   SlidersHorizontal,
+  Inbox,
+  ShieldCheck,
+  Plus,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-type PreviewKind = 'northstar' | 'novafit' | 'agendaflow' | 'apex';
+type PreviewKind =
+  | 'supportdesk'
+  | 'northstar'
+  | 'novafit'
+  | 'agendaflow'
+  | 'apex';
 
 interface ProjectPreviewProps {
   kind: PreviewKind;
@@ -17,6 +25,9 @@ interface ProjectPreviewProps {
 }
 
 export function ProjectPreview({ kind, className }: ProjectPreviewProps) {
+  if (kind === 'supportdesk') {
+    return <SupportDeskPreview className={className} />;
+  }
   if (kind === 'northstar') {
     return <NorthStarPreview className={className} />;
   }
@@ -478,5 +489,178 @@ function ApexPreview({ className }: { className?: string }) {
     </div>
   );
 }
+
+function SupportDeskPreview({ className }: { className?: string }) {
+  const navItems = [
+    { label: 'All Tickets', active: true },
+    { label: 'Open', active: false },
+    { label: 'In Progress', active: false },
+    { label: 'Resolved', active: false },
+  ];
+
+  const ticketRows = [
+    {
+      titleWidth: 'w-28 sm:w-36',
+      metaWidth: 'w-16 sm:w-20',
+      status: 'Open',
+      statusClass: 'bg-violet/12 text-violet-deep border-violet/25',
+      dotClass: 'bg-violet',
+    },
+    {
+      titleWidth: 'w-24 sm:w-32',
+      metaWidth: 'w-20 sm:w-24',
+      status: 'In Progress',
+      statusClass: 'bg-orange/20 text-ink border-orange/40',
+      dotClass: 'bg-orange-deep',
+    },
+    {
+      titleWidth: 'w-32 sm:w-40',
+      metaWidth: 'w-14 sm:w-16',
+      status: 'Resolved',
+      statusClass: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/25',
+      dotClass: 'bg-emerald-500',
+    },
+  ];
+
+  return (
+    <div
+      className={cn(
+        'relative flex h-full w-full flex-col overflow-hidden bg-gradient-to-br from-lavender via-white to-lavender-soft text-ink',
+        className
+      )}
+      aria-hidden="true"
+    >
+      {/* Top SaaS App Bar (leaves left-4 top-4 clear for the category badge) */}
+      <div className="flex items-center justify-end gap-2 border-b border-border/80 bg-white/85 px-3.5 py-2.5 backdrop-blur-sm sm:px-4">
+        <div className="inline-flex items-center gap-1 rounded-full border border-border bg-lavender-soft/80 px-2 py-0.5 text-[0.6rem] font-medium text-ink-soft">
+          <ShieldCheck className="h-2.5 w-2.5 text-violet" />
+          <span>Role-Based</span>
+        </div>
+        <span className="inline-flex items-center gap-1 rounded-md bg-violet px-2 py-0.5 text-[0.6rem] font-semibold text-white shadow-sm">
+          <Plus className="h-2.5 w-2.5" />
+          New Ticket
+        </span>
+      </div>
+
+      {/* Main Helpdesk Workspace */}
+      <div className="flex flex-1 gap-3 p-3.5 pt-4 sm:p-4 sm:pt-5">
+        {/* Sidebar Navigation */}
+        <aside className="hidden w-28 shrink-0 flex-col justify-between rounded-xl border border-border/80 bg-white/90 p-2.5 shadow-sm sm:flex">
+          <div>
+            <div className="flex items-center gap-1.5 border-b border-border/60 pb-2">
+              <span className="grid h-5 w-5 place-items-center rounded-md bg-violet text-white">
+                <Inbox className="h-3 w-3" />
+              </span>
+              <span className="text-[0.68rem] font-semibold tracking-tight text-ink">
+                SupportDesk
+              </span>
+            </div>
+
+            <div className="mt-2.5 flex flex-col gap-1">
+              {navItems.map((item) => (
+                <div
+                  key={item.label}
+                  className={cn(
+                    'flex items-center justify-between rounded-md px-2 py-1 text-[0.62rem] font-medium',
+                    item.active
+                      ? 'bg-violet/10 font-semibold text-violet-deep'
+                      : 'text-ink-soft/80'
+                  )}
+                >
+                  <span>{item.label}</span>
+                  {item.active && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-violet" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 rounded-lg bg-lavender-soft/90 px-2 py-1.5">
+            <span className="h-4 w-4 shrink-0 rounded-full bg-ink/15" />
+            <div className="flex flex-1 flex-col gap-1">
+              <span className="h-1.5 w-10 rounded bg-ink/30" />
+              <span className="h-1 w-7 rounded bg-ink/15" />
+            </div>
+          </div>
+        </aside>
+
+        {/* Ticket Queue Panel */}
+        <div className="flex flex-1 flex-col gap-2">
+          {/* Queue Header & Filter Tabs */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[0.7rem] font-semibold text-ink">
+                Ticket Queue
+              </span>
+              <span className="rounded bg-lavender-soft px-1.5 py-0.5 text-[0.58rem] font-medium text-ink-soft">
+                Isolated View
+              </span>
+            </div>
+            <div className="flex gap-1">
+              <span className="h-4 w-10 rounded-md border border-violet/30 bg-violet/10" />
+              <span className="h-4 w-10 rounded-md border border-border bg-white" />
+            </div>
+          </div>
+
+          {/* Ticket List Card */}
+          <div className="flex flex-1 flex-col justify-between rounded-xl border border-border/80 bg-white/95 p-2.5 shadow-sm">
+            <div className="flex flex-col divide-y divide-border/60">
+              {ticketRows.map((ticket, index) => (
+                <div
+                  key={ticket.status}
+                  className={cn(
+                    'flex items-center justify-between gap-2 py-2',
+                    index === 0 && 'pt-0.5',
+                    index === ticketRows.length - 1 && 'pb-0.5'
+                  )}
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span
+                      className={cn(
+                        'h-2 w-2 shrink-0 rounded-full',
+                        ticket.dotClass
+                      )}
+                    />
+                    <div className="flex flex-col gap-1">
+                      <span
+                        className={cn(
+                          'h-2.5 rounded bg-ink/75',
+                          ticket.titleWidth
+                        )}
+                      />
+                      <span
+                        className={cn(
+                          'h-1.5 rounded bg-ink-soft/25',
+                          ticket.metaWidth
+                        )}
+                      />
+                    </div>
+                  </div>
+
+                  <span
+                    className={cn(
+                      'shrink-0 rounded-full border px-2 py-0.5 text-[0.58rem] font-semibold',
+                      ticket.statusClass
+                    )}
+                  >
+                    {ticket.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Subtle Footer Bar */}
+            <div className="mt-2 flex items-center justify-between border-t border-border/60 pt-2 text-[0.58rem] text-ink-soft/75">
+              <span>PostgreSQL Synced</span>
+              <span className="font-medium text-violet-deep">Auth Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 
 

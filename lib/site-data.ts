@@ -16,6 +16,31 @@ export const NAV_LINKS = [
 
 export const PROJECTS = [
   {
+    name: 'SupportDesk Lite',
+    category: 'Full-Stack Web Application',
+    description:
+      'A full-stack support ticket management application featuring Google authentication, role-based access control, user-specific ticket isolation, and PostgreSQL persistence.',
+    features: [
+      'Google authentication',
+      'Role-based access control',
+      'User-specific ticket isolation',
+      'PostgreSQL persistence',
+    ],
+    tech: [
+      'React',
+      'TypeScript',
+      'Express',
+      'PostgreSQL',
+      'Neon',
+      'Firebase Authentication',
+      'Vercel',
+    ],
+    demoUrl: 'https://supportdesk-lite-seven.vercel.app/',
+    repoUrl: 'https://github.com/rafael-d-santos-dev/supportdesk-lite',
+    concept: false,
+    preview: 'supportdesk' as const,
+  },
+  {
     name: 'NorthStar Cleaning',
     category: 'Business Website Concept',
     description:
