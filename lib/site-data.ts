@@ -104,21 +104,21 @@ export const PROJECTS = [
     preview: 'agendaflow' as const,
   },
   {
-    name: 'APEX — Automotive Cinematic Experience',
-    category: 'Cinematic Web Experience',
+    name: 'ORVYN ONE',
+    category: '3D Product Experience / Creative Frontend',
     description:
-      'A premium automotive web experience exploring cinematic storytelling through scroll-driven motion, custom Canvas rendering, and responsive visual design.',
+      'An immersive 3D product experience for a sculptural wireless headphone concept, combining interactive Three.js rendering, cinematic storytelling, and carefully engineered frontend interactions.',
     features: [
-      'Cinematic Scroll Experience',
-      'Custom Canvas Engine',
-      'Responsive Art Direction',
+      'Interactive Three.js rendering',
+      'Cinematic storytelling',
+      'Engineered frontend interactions',
+      '3D product viewer',
     ],
-    tech: ['React', 'TypeScript', 'GSAP', 'Vite'],
-    demoUrl: 'https://apex-automotive-cinematic-experienc.vercel.app/',
-    repoUrl:
-      'https://github.com/rafael-d-santos-dev/apex-automotive-cinematic-experience',
+    tech: ['React', 'TypeScript', 'Three.js', 'Tailwind CSS', 'Vite'],
+    demoUrl: 'https://orvyn-one.vercel.app/',
+    repoUrl: 'https://github.com/rafael-d-santos-dev/orvyn-one',
     concept: true,
-    preview: 'apex' as const,
+    preview: 'orvyn' as const,
   },
 ];
 
