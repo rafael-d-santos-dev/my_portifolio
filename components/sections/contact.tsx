@@ -25,10 +25,10 @@ export function Contact() {
                 eyebrow="Contact"
                 title="Have a project in mind?"
                 description="Tell me what you're building, and let's explore how I can help."
-                className="[&_h2]:text-white [&_p]:text-white/85 [&_span]:text-white/80 [&_span_span]:bg-white/40"
+                className="[&_h2]:text-white [&_p]:text-white/95 [&_span]:text-white/95 [&_span_span]:bg-white/60"
               />
 
-              <p className="mt-6 max-w-md text-sm leading-relaxed text-white/90">
+              <p className="mt-6 max-w-md text-sm leading-relaxed text-white/95">
                 Whether you need a brand-new website or a redesign of an
                 existing one, I&apos;m happy to talk through the details with no
                 obligation.

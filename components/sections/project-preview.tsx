@@ -245,7 +245,7 @@ function AgendaFlowPreview({ className }: { className?: string }) {
           </span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="rounded-full bg-violet/20 px-2 py-0.5 text-[0.62rem] font-medium text-violet-soft text-purple-200">
+          <span className="rounded-full bg-violet/20 px-2 py-0.5 text-[0.62rem] font-medium text-purple-200">
             Step 3 of 7
           </span>
           <span className="hidden rounded bg-emerald-500/20 px-1.5 py-0.5 text-[0.62rem] font-medium text-emerald-300 sm:inline-block">
@@ -449,16 +449,26 @@ function SupportDeskPreview({ className }: { className?: string }) {
       )}
       aria-hidden="true"
     >
-      {/* Top SaaS App Bar (leaves left-4 top-4 clear for the category badge) */}
-      <div className="flex items-center justify-end gap-2 border-b border-border/80 bg-white/85 px-3.5 py-2.5 backdrop-blur-sm sm:px-4">
-        <div className="inline-flex items-center gap-1 rounded-full border border-border bg-lavender-soft/80 px-2 py-0.5 text-[0.6rem] font-medium text-ink-soft">
-          <ShieldCheck className="h-2.5 w-2.5 text-violet" />
-          <span>Role-Based</span>
+      {/* Top SaaS App Bar */}
+      <div className="flex items-center justify-between gap-2 border-b border-border/80 bg-white/85 px-3.5 py-2.5 backdrop-blur-sm sm:px-4">
+        <div className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-red-300" />
+          <span className="h-2 w-2 rounded-full bg-amber-300" />
+          <span className="h-2 w-2 rounded-full bg-emerald-300" />
+          <span className="ml-1.5 text-[0.62rem] font-semibold tracking-tight text-ink-soft">
+            SupportDesk Lite
+          </span>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-md bg-violet px-2 py-0.5 text-[0.6rem] font-semibold text-white shadow-sm">
-          <Plus className="h-2.5 w-2.5" />
-          New Ticket
-        </span>
+        <div className="flex items-center gap-2">
+          <div className="inline-flex items-center gap-1 rounded-full border border-border bg-lavender-soft/80 px-2 py-0.5 text-[0.6rem] font-medium text-ink-soft">
+            <ShieldCheck className="h-2.5 w-2.5 text-violet" />
+            <span>Role-Based</span>
+          </div>
+          <span className="inline-flex items-center gap-1 rounded-md bg-violet px-2 py-0.5 text-[0.6rem] font-semibold text-white shadow-sm">
+            <Plus className="h-2.5 w-2.5" />
+            New Ticket
+          </span>
+        </div>
       </div>
 
       {/* Main Helpdesk Workspace */}

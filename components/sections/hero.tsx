@@ -29,7 +29,7 @@ export function Hero() {
 
           <h1 className="mt-3 font-display text-[2rem] font-semibold leading-[1.08] tracking-tight text-ink text-balance sm:text-5xl lg:text-[3.5rem] sm:leading-[1.05]">
             I build websites that help{' '}
-            <span className="relative whitespace-nowrap">
+            <span className="relative sm:whitespace-nowrap">
               <span className="relative z-10 text-violet">small businesses</span>
               <span
                 aria-hidden="true"
@@ -47,14 +47,14 @@ export function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="#work"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-violet px-6 py-3.5 text-sm font-semibold text-white shadow-lift transition-all duration-300 hover:bg-violet-deep hover:-translate-y-0.5 outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-lavender"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-violet px-6 py-3.5 text-sm font-semibold text-white shadow-lift transition-all duration-300 hover:bg-violet-deep hover:-translate-y-0.5 outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-lavender"
             >
               View My Work
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
-              href={`mailto:${SITE.email}`}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/60 px-6 py-3.5 text-sm font-semibold text-ink backdrop-blur-sm transition-all duration-300 hover:border-violet/40 hover:bg-white hover:text-violet outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-lavender"
+              href="#contact"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/60 px-6 py-3.5 text-sm font-semibold text-ink backdrop-blur-sm transition-all duration-300 hover:border-violet/40 hover:bg-white hover:text-violet outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-lavender"
             >
               Let&apos;s Work Together
               <ArrowUpRight className="h-4 w-4" />
