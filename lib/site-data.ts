@@ -9,6 +9,7 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: 'Work', href: '#work' },
+  { label: 'AI Studies', href: '#ai-case-studies' },
   { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },

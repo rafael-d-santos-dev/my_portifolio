@@ -1,25 +1,24 @@
-import { Code2, Layout, Accessibility, Smartphone } from 'lucide-react';
 import { SITE } from '@/lib/site-data';
 import { SectionHeading } from '@/components/sections/section-heading';
 
 const VALUES = [
   {
-    icon: Layout,
+    number: '01',
     title: 'Clean, modern design',
     text: 'Layouts that put your content first and feel current without being flashy.',
   },
   {
-    icon: Smartphone,
+    number: '02',
     title: 'Responsive by default',
     text: 'Every site is built to work well on phones, tablets, and desktops.',
   },
   {
-    icon: Accessibility,
+    number: '03',
     title: 'Accessible & readable',
     text: 'Good contrast, semantic structure, and keyboard-friendly navigation.',
   },
   {
-    icon: Code2,
+    number: '04',
     title: 'Solid, maintainable code',
     text: 'Modern tools and clean code so the site is easy to update later.',
   },
@@ -27,15 +26,18 @@ const VALUES = [
 
 export function About() {
   return (
-    <section id="about" className="relative py-20 sm:py-28 lg:py-32">
+    <section
+      id="about"
+      className="relative border-b border-border bg-secondary/45 py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div className="lg:sticky lg:top-24 lg:self-start">
             <SectionHeading
               eyebrow="About"
               title="Thoughtful design. Practical solutions."
             />
-            <div className="mt-7 max-w-md space-y-4 text-[1rem] leading-relaxed text-ink-soft text-pretty">
+            <div className="mt-7 max-w-md space-y-4 text-[0.98rem] leading-relaxed text-ink-soft text-pretty">
               <p>
                 I&apos;m {SITE.name}, an aspiring freelance web designer and
                 developer focused on building modern, responsive, and
@@ -56,24 +58,26 @@ export function About() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <ol className="divide-y divide-border border-y border-border">
             {VALUES.map((value) => (
-              <div
+              <li
                 key={value.title}
-                className="group rounded-2xl border border-border/70 bg-card p-6 shadow-soft transition-all duration-500 hover:border-violet/40 hover:shadow-lift"
+                className="grid gap-2 py-6 sm:grid-cols-[3rem_1fr] sm:items-baseline sm:gap-6"
               >
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-lavender-soft text-violet transition-colors duration-300 group-hover:bg-violet group-hover:text-white">
-                  <value.icon className="h-5 w-5" />
+                <span className="font-mono text-xs font-medium tabular-nums text-violet-deep">
+                  {value.number}
                 </span>
-                <h3 className="mt-4 text-base font-semibold text-ink">
-                  {value.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                  {value.text}
-                </p>
-              </div>
+                <div>
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                    {value.title}
+                  </h3>
+                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-soft text-pretty">
+                    {value.text}
+                  </p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

@@ -1,45 +1,48 @@
+'use client';
+
+import * as React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
-import { SITE } from '@/lib/site-data';
+import { ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { PROJECTS, SITE } from '@/lib/site-data';
+import { ProjectPreview } from '@/components/sections/project-preview';
+import { cn } from '@/lib/utils';
+
+const SHOWCASE_PROJECTS = PROJECTS.filter((p) =>
+  ['SupportDesk Lite', 'ORVYN ONE', 'AgendaFlow'].includes(p.name)
+);
 
 export function Hero() {
+  const [activeIndex, setActiveIndex] = React.useState(0);
+  const activeProject = SHOWCASE_PROJECTS[activeIndex] ?? PROJECTS[0];
+
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-32"
+      className="relative overflow-hidden border-b border-border pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28"
     >
-      {/* Background layers */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid opacity-60 mask-fade-b" />
-        <div className="absolute -top-32 left-1/2 h-[42rem] w-[42rem] -translate-x-1/2 rounded-full bg-gradient-radial from-violet/20 via-violet/5 to-transparent blur-2xl" />
-        <div className="absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-gradient-radial from-orange/25 to-transparent blur-2xl" />
-      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-50 mask-fade-b"
+      />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-        {/* Copy */}
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+        {/* Editorial Intro */}
         <div className="animate-reveal-up">
-          <span className="inline-flex items-center gap-2 rounded-full border border-violet/25 bg-white/70 px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-violet shadow-soft backdrop-blur-sm">
-            <Sparkles className="h-3.5 w-3.5" />
-            {SITE.eyebrow}
-          </span>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-ink-soft">
+            <span className="font-medium text-violet-deep">{SITE.role}</span>
+            <span aria-hidden="true" className="text-ink-soft/40">
+              ·
+            </span>
+            <span>{SITE.location}</span>
+          </div>
 
-          <p className="mt-5 font-display text-sm font-semibold uppercase tracking-[0.14em] text-ink-soft">
-            {SITE.role}
-          </p>
-
-          <h1 className="mt-3 font-display text-[2rem] font-semibold leading-[1.08] tracking-tight text-ink text-balance sm:text-5xl lg:text-[3.5rem] sm:leading-[1.05]">
-            I build websites that help{' '}
-            <span className="relative sm:whitespace-nowrap">
-              <span className="relative z-10 text-violet">small businesses</span>
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-1 z-0 h-3 -rotate-1 rounded bg-orange/45"
-              />
-            </span>{' '}
-            stand out.
+          <h1 className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.06] tracking-tight text-ink text-balance sm:text-5xl lg:text-[3.6rem]">
+            Websites built to help small businesses{' '}
+            <em className="font-normal italic text-violet-deep">stand out</em>{' '}
+            with clarity.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft text-pretty">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft text-pretty sm:text-lg">
             Modern, responsive websites and user-friendly digital experiences
             designed to help small businesses strengthen their online presence.
           </p>
@@ -47,71 +50,86 @@ export function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="#work"
-              className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-violet px-6 py-3.5 text-sm font-semibold text-white shadow-lift transition-all duration-300 hover:bg-violet-deep hover:-translate-y-0.5 outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-lavender"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg bg-ink px-6 py-3 text-sm font-semibold text-lavender shadow-soft transition-all duration-200 hover:bg-violet outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              View My Work
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              Explore Selected Work
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
             <Link
               href="#contact"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/60 px-6 py-3.5 text-sm font-semibold text-ink backdrop-blur-sm transition-all duration-300 hover:border-violet/40 hover:bg-white hover:text-violet outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-lavender"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink/40 hover:text-violet-deep outline-none focus-visible:ring-2 focus-visible:ring-violet/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              Let&apos;s Work Together
-              <ArrowUpRight className="h-4 w-4" />
+              Start a Conversation
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-
-          <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-soft/80">
-            <span className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-violet" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-violet" />
-              </span>
-              Available for freelance projects
-            </span>
-            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-ink-soft/30" />
-            <span>{SITE.location}</span>
-          </p>
         </div>
 
-        {/* Abstract CSS visual */}
-        <div
-          className="relative mx-auto hidden aspect-square w-full max-w-md lg:block"
-          aria-hidden="true"
-        >
-          <div className="absolute inset-0 rounded-[2rem] bg-gradient-violet opacity-[0.07] blur-2xl" />
-          <div className="absolute inset-0 grid grid-cols-6 grid-rows-6 gap-3">
-            {Array.from({ length: 36 }).map((_, i) => {
-              const isViolet = [4, 9, 14, 15, 20, 27, 28, 33].includes(i);
-              const isOrange = [7, 22, 29].includes(i);
-              const isRing = [2, 11, 18, 25, 31].includes(i);
+        {/* Interactive Live Craft Showcase */}
+        <div className="rounded-xl border border-border bg-card shadow-soft overflow-hidden">
+          {/* Project Switcher Tabs */}
+          <div
+            role="tablist"
+            aria-label="Featured work previews"
+            className="grid grid-cols-3 border-b border-border bg-secondary/50"
+          >
+            {SHOWCASE_PROJECTS.map((project, idx) => {
+              const selected = idx === activeIndex;
               return (
-                <div
-                  key={i}
-                  className={[
-                    'rounded-xl border transition-colors',
-                    isViolet
-                      ? 'bg-violet/85 border-violet shadow-soft'
-                      : isOrange
-                        ? 'bg-orange/80 border-orange shadow-soft'
-                        : isRing
-                          ? 'border-violet/35 bg-white/40'
-                          : 'border-violet/10 bg-white/30',
-                  ].join(' ')}
-                />
+                <button
+                  key={project.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveIndex(idx)}
+                  className={cn(
+                    'flex min-h-[44px] items-center justify-center gap-1.5 border-b-2 px-2 py-2.5 text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet/70',
+                    selected
+                      ? 'border-violet bg-card font-semibold text-ink'
+                      : 'border-transparent text-ink-soft hover:text-ink'
+                  )}
+                >
+                  <span className="font-mono text-[0.68rem] tabular-nums text-violet-deep">
+                    0{idx + 1}
+                  </span>
+                  <span className="truncate">{project.name.split(' ')[0]}</span>
+                </button>
               );
             })}
           </div>
 
-          {/* Floating orbs */}
-          <div className="absolute -left-6 top-10 h-20 w-20 animate-float-slow rounded-2xl bg-gradient-warm shadow-lift" />
-          <div className="absolute -right-4 bottom-16 h-24 w-24 animate-float-slower rounded-full border-2 border-violet/30 bg-white/50 backdrop-blur-sm shadow-soft" />
-          <div className="absolute right-12 top-4 h-10 w-10 animate-float-slow rounded-lg bg-violet/90 shadow-soft" />
+          {/* Live UI Preview Frame */}
+          <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-secondary/40">
+            <ProjectPreview
+              kind={activeProject.preview}
+              className="h-full w-full"
+            />
+          </div>
 
-          {/* Orbiting ring */}
-          <div className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2">
-            <div className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-violet/30" />
-            <div className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-orange shadow-soft" />
+          {/* Caption & Direct Demo Action */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
+            <div className="min-w-0">
+              <p className="truncate font-display text-base font-semibold text-ink">
+                {activeProject.name}
+              </p>
+              <p className="mt-0.5 truncate text-xs text-ink-soft">
+                {activeProject.category} ·{' '}
+                {activeProject.concept ? 'Portfolio Concept' : 'Live Application'}
+              </p>
+            </div>
+            <Link
+              href={activeProject.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open live demo for ${activeProject.name}`}
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-ink/40 hover:text-violet-deep outline-none focus-visible:ring-2 focus-visible:ring-violet/70"
+            >
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              Live Demo
+            </Link>
           </div>
         </div>
       </div>
